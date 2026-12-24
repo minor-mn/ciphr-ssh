@@ -1,4 +1,6 @@
 require "./ciphr-ssh/data_channel"
+require "./ciphr-ssh/host_key"
+require "./ciphr-ssh/known_hosts"
 require "./ciphr-ssh/transport"
 require "./ciphr-ssh/user_key"
 

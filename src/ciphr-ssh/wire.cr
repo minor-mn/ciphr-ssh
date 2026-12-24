@@ -43,6 +43,11 @@ module Ciphr::SSH
     def initialize(@bytes : Bytes)
     end
 
+    # Whether all data has been read.
+    def empty? : Bool
+      @bytes.empty?
+    end
+
     def bytes(size : Int) : Bytes
       raise ProtocolError.new("message too short") if size > @bytes.size
       result = @bytes[0, size]

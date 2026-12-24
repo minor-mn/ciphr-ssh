@@ -16,6 +16,10 @@ module Ciphr::SSH
     end
   end
 
+  # Raised when a key is malformed or not supported.
+  class InvalidKey < Exception
+  end
+
   # Raised when the other side ends the connection.
   #
   # :nodoc:

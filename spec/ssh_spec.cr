@@ -1,5 +1,4 @@
-require "spec"
-require "../src/ciphr-ssh"
+require "./spec_helper"
 
 private alias SSH = Ciphr::SSH
 
