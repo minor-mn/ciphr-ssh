@@ -1,0 +1,17 @@
+name: ciphr-ssh
+version: 0.3.0
+
+description: |
+  The common parts of SSH servers and clients in pure Crystal.
+
+authors:
+  - Dr.Nitrovic
+
+dependencies:
+  ciphr:
+    github: minor-mn/ciphr
+    version: ">= 0.3.0"
+
+crystal: ">= 1.10.0"
+
+license: MIT
