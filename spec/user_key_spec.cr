@@ -21,6 +21,20 @@ describe Ciphr::SSH::UserKey do
     Ciphr::SSH::UserKey.load(fixture("encrypted")) { "pass phrase" }.public_key.should eq public_key("encrypted")
   end
 
+  it "asks for the passphrase only when the key is needed" do
+    asked = 0
+    key = Ciphr::SSH::UserKey.load_locked(fixture("encrypted")) { asked += 1; "pass phrase" }
+    key.public_key.should eq public_key("encrypted")
+    {key.locked?, asked}.should eq({true, 0})
+    2.times { key.public_key.verify("a".to_slice, key.sign("a".to_slice)).should be_true }
+    {key.locked?, asked}.should eq({false, 1})
+
+    key = Ciphr::SSH::UserKey.load_locked(fixture("encrypted")) { "x" }
+    expect_raises(Ciphr::SSH::InvalidKey, "wrong passphrase") { key.sign(Bytes.empty) }
+    key.locked?.should be_true
+    Ciphr::SSH::UserKey.load_locked(fixture("plain")) { fail "no passphrase needed" }.locked?.should be_false
+  end
+
   it "rejects a missing or wrong passphrase" do
     expect_raises(Ciphr::SSH::InvalidKey, "has a passphrase") { Ciphr::SSH::UserKey.load(fixture("encrypted")) }
     expect_raises(Ciphr::SSH::InvalidKey, "wrong passphrase") { Ciphr::SSH::UserKey.load(fixture("encrypted"), "x") }

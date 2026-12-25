@@ -19,6 +19,9 @@ key.fingerprint # => "SHA256:..."
 key = Ciphr::SSH::UserKey.load("id_ed25519", "passphrase") # raises Ciphr::SSH::InvalidKey
 key.public_key
 
+# Asks for the passphrase when it first signs, not for the public key
+key = Ciphr::SSH::UserKey.load_locked("id_ed25519") { gets.to_s }
+
 # The key of a server, stored as 32 bytes
 key = Ciphr::SSH::HostKey.generate
 key = Ciphr::SSH::HostKey.new(key.to_slice)
