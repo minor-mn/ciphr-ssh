@@ -15,10 +15,11 @@ module Ciphr::SSH
   abstract class DataChannel < IO
     include IO::Buffered
 
-    # Unread data that the other side may send.
+    # Unread data that the other side may send. This limits the speed over long
+    # distances.
     #
     # :nodoc:
-    WINDOW_SIZE = 1024 * 1024
+    WINDOW_SIZE = 4 * 1024 * 1024
 
     # :nodoc:
     MAX_DATA_SIZE = 32 * 1024
