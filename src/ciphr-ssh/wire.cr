@@ -120,9 +120,13 @@ module Ciphr::SSH
       @io.write_bytes(value.to_u64, IO::ByteFormat::BigEndian)
     end
 
-    def string(value : Bytes | String) : Nil
-      uint32(value.bytesize)
-      bytes(value.to_slice)
+    def string(value : Bytes) : Nil
+      uint32(value.size)
+      bytes(value)
+    end
+
+    def string(value : String) : Nil
+      string(value.to_slice)
     end
 
     def names(value : Enumerable(String)) : Nil
