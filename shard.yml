@@ -1,5 +1,5 @@
 name: ciphr-ssh
-version: 0.1.2
+version: 0.2.0
 
 description: |
   The common parts of SSH servers and clients in pure Crystal.
